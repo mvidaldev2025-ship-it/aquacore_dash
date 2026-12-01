@@ -1,0 +1,6 @@
+"__pycache__/" 
+"*.pyc" 
+".spyproject/" 
+"Base_de_Datos/" 
+"*.db" 
+".env" 

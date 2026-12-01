@@ -1,0 +1,9 @@
+
+/*Esta parte de la data gridview */
+.ag-header {
+    background-color: #1a1a2e !important;
+    color: white !important;
+}
+.ag-header-cell-text {
+    color: white !important;
+}

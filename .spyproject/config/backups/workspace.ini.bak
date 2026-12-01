@@ -1,0 +1,12 @@
+[workspace]
+restore_data_on_startup = True
+save_data_on_exit = True
+save_history = True
+save_non_project_files = False
+project_type = 'empty-project-type'
+recent_files = ['app1\\database\\__init__.py', 'app1\\database\\db.py', 'app1\\database\\auth.py', 'app1\\assets\\__init__.py', 'app1\\assets\\aquacore.css', 'app1\\components\\__init__.py', 'app1\\components\\login_layout.py', 'app1\\components\\navbar.py', 'app1\\components\\sidebar.py', 'app1\\__init__.py', 'app1\\app.py', 'app1\\main.py']
+
+[main]
+version = 0.2.0
+recent_files = []
+

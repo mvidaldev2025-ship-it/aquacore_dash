@@ -1,0 +1,449 @@
+/* ============================================================
+   AquaCore — Tema principal
+   ============================================================ */
+
+:root {
+  /* Fondos */
+  --color-background-primary:    #0d1b2a;
+  --color-background-secondary:  #162233;
+  --color-background-tertiary:   #1c2d40;
+  --color-background-card:       #1a2e45;
+  --color-background-hover:      #1e3550;
+
+  /* Azul acento */
+  --color-accent-primary:        #1a6fc4;
+  --color-accent-hover:          #1a85e8;
+  --color-accent-light:          #2196f3;
+
+  /* Textos */
+  --color-text-primary:          #e8edf2;
+  --color-text-secondary:        #8fa8c0;
+  --color-text-tertiary:         #5c7a96;
+  --color-text-muted:            #3d5a72;
+
+  /* Bordes */
+  --color-border-primary:        #1e3a52;
+  --color-border-secondary:      #1a2e45;
+  --color-border-tertiary:       #162233;
+
+  /* Semáforos */
+  --color-success:               #2ecc71;
+  --color-warning:               #f39c12;
+  --color-danger:                #e74c3c;
+  --color-info:                  #3498db;
+
+  /* Navbar / Sidebar */
+  --navbar-height:               56px;
+  --sidebar-width:               220px;
+  --sidebar-bg:                  #0d1b2a;
+  --sidebar-border:              #1e3a52;
+  --navbar-bg:                   #0d1b2a;
+
+  /* Formas */
+  --border-radius-sm:            4px;
+  --border-radius-md:            6px;
+  --border-radius-lg:            10px;
+
+  /* Sombras */
+  --shadow-card:  0 2px 8px rgba(0,0,0,0.35);
+  --shadow-modal: 0 8px 32px rgba(0,0,0,0.55);
+}
+
+/* Reset base */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background-color: var(--color-background-primary);
+  color: var(--color-text-primary);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--color-background-secondary); }
+::-webkit-scrollbar-thumb { background: var(--color-accent-primary); border-radius: 3px; }
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.aqua-navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--navbar-height);
+  background: var(--navbar-bg);
+  border-bottom: 1px solid var(--color-border-primary);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  z-index: 1100;
+  gap: 12px;
+}
+
+.aqua-navbar .brand-logo {
+  color: var(--color-text-primary);
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.aqua-navbar .brand-logo span.accent { color: var(--color-accent-light); }
+
+.aqua-navbar .nav-spacer { flex: 1; }
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+.aqua-sidebar {
+  position: fixed;
+  top: var(--navbar-height);
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--sidebar-border);
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 1000;
+  padding: 8px 0;
+  transition: left 0.28s ease;
+}
+
+.aqua-sidebar .sidebar-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  padding: 14px 16px 4px;
+}
+
+.aqua-sidebar .sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 16px;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-size: 12.5px;
+  border-left: 3px solid transparent;
+  transition: all 0.15s;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.aqua-sidebar .sidebar-link:hover {
+  background: var(--color-background-hover);
+  color: var(--color-text-primary);
+  border-left-color: var(--color-accent-primary);
+}
+
+.aqua-sidebar .sidebar-link.active {
+  background: var(--color-background-tertiary);
+  color: var(--color-accent-light);
+  border-left-color: var(--color-accent-primary);
+  font-weight: 500;
+}
+
+.aqua-sidebar .sidebar-link i {
+  width: 16px;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   CONTENIDO PRINCIPAL
+   ============================================================ */
+#page-content {
+  margin-top: var(--navbar-height);
+  margin-left: var(--sidebar-width);
+  padding: 18px 20px;
+  padding-bottom: 38px;
+  min-height: calc(100vh - var(--navbar-height));
+  transition: margin-left 0.28s ease;
+}
+
+/* Page header */
+.aqua-page-header { margin-bottom: 16px; }
+.aqua-page-header h4 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0 0 3px;
+}
+.aqua-page-header p {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* Breadcrumb */
+.aqua-breadcrumb {
+  font-size: 11.5px;
+  color: var(--color-text-tertiary);
+  margin-bottom: 10px;
+}
+.aqua-breadcrumb span.sep { margin: 0 5px; }
+.aqua-breadcrumb span.current { color: var(--color-text-secondary); }
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.aqua-card {
+  background: var(--color-background-card);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--border-radius-lg);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 14px;
+}
+
+.aqua-card-header {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-border-primary);
+}
+
+/* KPI */
+.aqua-kpi {
+  background: var(--color-background-card);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--border-radius-md);
+  padding: 10px 14px;
+  text-align: center;
+}
+.aqua-kpi .kpi-label {
+  font-size: 10px;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.aqua-kpi .kpi-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+
+/* ============================================================
+   BOTONES
+   ============================================================ */
+.btn-aqua-primary {
+  background: var(--color-accent-primary) !important;
+  border-color: var(--color-accent-primary) !important;
+  color: #fff !important;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: var(--border-radius-md);
+}
+.btn-aqua-primary:hover {
+  background: var(--color-accent-hover) !important;
+  border-color: var(--color-accent-hover) !important;
+}
+
+.btn-aqua-secondary {
+  background: var(--color-background-tertiary) !important;
+  border-color: var(--color-border-primary) !important;
+  color: var(--color-text-secondary) !important;
+  font-size: 12.5px;
+  padding: 6px 14px;
+  border-radius: var(--border-radius-md);
+}
+.btn-aqua-secondary:hover {
+  background: var(--color-background-hover) !important;
+  color: var(--color-text-primary) !important;
+}
+
+/* ============================================================
+   INPUTS
+   ============================================================ */
+.form-control, .form-select {
+  background: var(--color-background-secondary) !important;
+  border: 1px solid var(--color-border-primary) !important;
+  color: var(--color-text-primary) !important;
+  font-size: 12.5px;
+  border-radius: var(--border-radius-md) !important;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--color-accent-primary) !important;
+  box-shadow: 0 0 0 2px rgba(26,111,196,0.25) !important;
+}
+.form-control::placeholder { color: var(--color-text-muted) !important; }
+
+label { color: var(--color-text-secondary) !important; font-size: 11.5px; }
+
+/* Dash Dropdown */
+.Select-control {
+  background-color: var(--color-background-secondary) !important;
+  border-color: var(--color-border-primary) !important;
+}
+.Select-menu-outer {
+  background-color: var(--color-background-card) !important;
+  border-color: var(--color-border-primary) !important;
+}
+.Select-option { color: var(--color-text-primary) !important; }
+.Select-option:hover, .Select-option.is-focused {
+  background: var(--color-background-hover) !important;
+}
+.Select-value-label { color: var(--color-text-primary) !important; }
+.Select-placeholder { color: var(--color-text-muted) !important; }
+
+/* ============================================================
+   AG-GRID
+   ============================================================ */
+.ag-theme-alpine-dark {
+  --ag-background-color:         var(--color-background-card) !important;
+  --ag-odd-row-background-color: var(--color-background-secondary) !important;
+  --ag-header-background-color:  var(--color-background-primary) !important;
+  --ag-border-color:             var(--color-border-primary) !important;
+  --ag-row-hover-color:          var(--color-background-hover) !important;
+  --ag-font-size: 12px;
+  --ag-header-foreground-color:  var(--color-text-secondary) !important;
+  --ag-foreground-color:         var(--color-text-primary) !important;
+}
+
+/* ============================================================
+   MODALES
+   ============================================================ */
+.modal-content {
+  background: var(--color-background-card) !important;
+  border: 1px solid var(--color-border-primary) !important;
+  border-radius: var(--border-radius-lg) !important;
+  color: var(--color-text-primary);
+}
+.modal-header {
+  border-bottom: 1px solid var(--color-border-primary) !important;
+  background: var(--color-background-primary) !important;
+}
+.modal-footer {
+  border-top: 1px solid var(--color-border-primary) !important;
+  background: var(--color-background-primary) !important;
+}
+.modal-title { font-size: 14px; font-weight: 600; }
+
+/* ============================================================
+   TABS
+   ============================================================ */
+.nav-tabs { border-bottom: 1px solid var(--color-border-primary) !important; }
+.nav-tabs .nav-link {
+  color: var(--color-text-secondary) !important;
+  font-size: 12.5px;
+  border: none !important;
+  padding: 6px 14px;
+}
+.nav-tabs .nav-link.active {
+  color: var(--color-accent-light) !important;
+  background: transparent !important;
+  border-bottom: 2px solid var(--color-accent-primary) !important;
+  font-weight: 500;
+}
+.nav-tabs .nav-link:hover { color: var(--color-text-primary) !important; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.aqua-footer {
+  position: fixed;
+  bottom: 0;
+  left: var(--sidebar-width);
+  right: 0;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-background-primary);
+  border-top: 1px solid var(--color-border-tertiary);
+  font-size: 10.5px;
+  color: var(--color-text-tertiary);
+  z-index: 900;
+  transition: left 0.28s ease;
+}
+
+/* ============================================================
+   LOGIN
+   ============================================================ */
+.aqua-login-page {
+  min-height: 100vh;
+  background: var(--color-background-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.aqua-login-card {
+  width: 360px;
+  background: var(--color-background-card);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--border-radius-lg);
+  padding: 32px 28px 28px;
+  box-shadow: var(--shadow-modal);
+}
+
+.aqua-login-logo {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.aqua-login-logo .logo-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+.aqua-login-logo .logo-title span { color: var(--color-accent-light); }
+
+.aqua-login-logo .logo-sub {
+  font-size: 11.5px;
+  color: var(--color-text-tertiary);
+  margin-top: 4px;
+}
+
+.btn-aqua-login {
+  width: 100%;
+  background: var(--color-accent-primary);
+  border: none;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 4px;
+}
+.btn-aqua-login:hover { background: var(--color-accent-hover); }
+
+.aqua-login-footer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 10.5px;
+  color: var(--color-text-muted);
+}
+
+/* Alerts */
+.aqua-alert {
+  padding: 8px 12px;
+  border-radius: var(--border-radius-md);
+  font-size: 12px;
+  margin-top: 8px;
+}
+.aqua-alert-error {
+  background: rgba(231,76,60,0.15);
+  color: #e74c3c;
+  border: 1px solid rgba(231,76,60,0.3);
+}
+.aqua-alert-success {
+  background: rgba(46,204,113,0.12);
+  color: #2ecc71;
+  border: 1px solid rgba(46,204,113,0.25);
+}
