@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  aquacore_dash:
+    build: .
+    container_name: aquacore_dash
+    restart: always
+    ports:
+      - "8051:8051"

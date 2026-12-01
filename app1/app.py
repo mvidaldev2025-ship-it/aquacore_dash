@@ -138,6 +138,7 @@ orquestador_export_costos     = OrquestadorExportCostos()
 
 # ── Layout raíz con guard de sesión ───────────────────────────
 app.layout = html.Div([
+    html.Div("Versión Demo — AquaCore", style={"backgroundColor": "#c0392b", "color": "white", "textAlign": "center", "padding": "8px", "fontWeight": "bold", "fontSize": "14px", "position": "fixed", "top": "0", "left": "0", "width": "100%", "zIndex": "9999"}),
     dcc.Store(id="session-store", storage_type="session"),
     html.Div(id="root-content"),
 ])
