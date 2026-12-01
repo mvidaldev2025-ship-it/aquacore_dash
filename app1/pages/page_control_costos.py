@@ -27,7 +27,12 @@ from modules.proyeccion_multiple.proyeccion_multiple import (
 dash.register_page(__name__, path='/control-costos', name='Control de Costos')
 
 
-def layout():
+TABS_VALIDAS = {"tab-tabular", "tab-reporte", "tab-analisis", "tab-seguimiento",
+                "tab-simulador", "tab-proyecciones"}
+
+
+def layout(tab=None, **kwargs):
+    active_tab = tab if tab in TABS_VALIDAS else "tab-tabular"
     return dbc.Container([
         # Header
        # dbc.Row([
@@ -199,7 +204,8 @@ def layout():
                     ),
             
             # TAB 5.1 - Proyecciones Multiples
-            dbc.Tab(label="Proyección Múltiple", tab_id="tab-proy-multiple",
+            dbc.Tab(label="Proyección Múltiple 🔒", tab_id="tab-proy-multiple",
+                    disabled=True,
                     children=[
                         dbc.Container([
                             proyeccion_multiple_layout(prefijo="cc-")
@@ -207,7 +213,7 @@ def layout():
                         ]),
 
             # TAB 6 - Lotes Liquidados
-            dbc.Tab(label="Lotes Liquidados", tab_id="tab-liquidados",
+            dbc.Tab(label="Lotes Liquidados 🔒", tab_id="tab-liquidados",
                     disabled=True,
                     children=[
                         dbc.Container([
@@ -219,5 +225,5 @@ def layout():
                         ], fluid=True)
                     ]),
 
-        ], id="tabs-control-costos", active_tab="tab-tabular"),
+        ], id="tabs-control-costos", active_tab=active_tab),
     ], fluid=True, className="py-4")

@@ -138,7 +138,11 @@ orquestador_export_costos     = OrquestadorExportCostos()
 
 # ── Layout raíz con guard de sesión ───────────────────────────
 app.layout = html.Div([
-    html.Div("Versión Demo — AquaCore", style={"backgroundColor": "#c0392b", "color": "white", "textAlign": "center", "padding": "8px", "fontWeight": "bold", "fontSize": "14px", "position": "fixed", "top": "0", "left": "0", "width": "100%", "zIndex": "9999"}),
+    html.Div("Versión Demo — AquaCore", style={"backgroundColor": "#c0392b", "color": "white", "textAlign": "center",
+                                               "fontWeight": "bold", "fontSize": "14px",
+                                               "height": "var(--demo-banner-h)", "lineHeight": "var(--demo-banner-h)",
+                                               "boxSizing": "border-box", "padding": "0",
+                                               "position": "fixed", "top": "0", "left": "0", "width": "100%", "zIndex": "9999"}),
     dcc.Store(id="session-store", storage_type="session"),
     html.Div(id="root-content"),
 ])
@@ -158,7 +162,7 @@ def mostrar_contenido(session):
             dash.page_container,
             id="page-content",
             style={
-                "marginTop": "92px",
+                "marginTop": "calc(var(--navbar-height) + var(--demo-banner-h))",
                 "marginLeft": "220px",
                 "padding": "18px 20px",
                 "paddingBottom": "38px",

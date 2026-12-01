@@ -38,6 +38,13 @@ def panel_consola_proy_callbacks(app, prefijo=""):
         if not reales:
             return "Sin datos."
 
+        def n(v):
+            """Numérico seguro para formatear (None/'' → 0)."""
+            try:
+                return float(v)
+            except (TypeError, ValueError):
+                return 0.0
+
         ultimo = reales[-1]
         lineas = []
 
@@ -48,8 +55,8 @@ def panel_consola_proy_callbacks(app, prefijo=""):
         ]))
         lineas.append(html.Div(
             f"Día: {ultimo.get('dia')} | Gr: {ultimo.get('gr')} | "
-            f"Larvas: {int(float(ultimo.get('larvas_act', 0) or 0)):,} | "
-            f"Lb planta: {ultimo.get('lb_planta', 0):,.0f} | "
+            f"Larvas: {int(n(ultimo.get('larvas_act'))):,} | "
+            f"Lb planta: {n(ultimo.get('lb_planta')):,.0f} | "
             f"CAP: {ultimo.get('costo_ap_dia', '—')}"
         ))
 
@@ -96,18 +103,17 @@ def panel_consola_proy_callbacks(app, prefijo=""):
                 f"[fuente: {mort_sel.get('fuente', '—')}] "
                 f"IC: [{mort_sel.get('ic_low', '—')}, {mort_sel.get('ic_high', '—')}]"
             ))
-            
-        # CAP
-        cap_sel = estadisticos.get("cap") or {}
-        lineas.append(html.Div(
-            f"CAP estimado: {cap_sel.get('valor', '—')} "
 
-        ))
-        lineas.append(html.Div(
-            f"CAP usado: {cap_sel.get('valor', '—')} "
-            f"[fuente: {cap_sel.get('fuente', '—')}] "
-            f"IC: [{cap_sel.get('ic_low', '—')}, {cap_sel.get('ic_high', '—')}]"
-        ))
+            # CAP
+            cap_sel = estadisticos.get("cap") or {}
+            lineas.append(html.Div(
+                f"CAP estimado: {cap_sel.get('valor', '—')} "
+            ))
+            lineas.append(html.Div(
+                f"CAP usado: {cap_sel.get('valor', '—')} "
+                f"[fuente: {cap_sel.get('fuente', '—')}] "
+                f"IC: [{cap_sel.get('ic_low', '—')}, {cap_sel.get('ic_high', '—')}]"
+            ))
 
         # Proyecciones
         modelo = [p for p in (proyeccion or []) if not p.get("sensibilidad")]
@@ -122,13 +128,13 @@ def panel_consola_proy_callbacks(app, prefijo=""):
             for p in modelo:
                 lineas.append(html.Div(
                     f"Día {p.get('dia')}: Gr={p.get('gr')} | "
-                    f"Lb={p.get('lb', 0):,.2f} | "
-                    f"C.Total=${p.get('costo_total', 0):,.2f} | "
-                    f"V.Total=${p.get('venta_total', 0):,.2f} | "
+                    f"Lb={n(p.get('lb')):,.2f} | "
+                    f"C.Total=${n(p.get('costo_total')):,.2f} | "
+                    f"V.Total=${n(p.get('venta_total')):,.2f} | "
                     f"Margen={p.get('margen')}%  | "
-                    f"P.Cam=${p.get('precio_camaron', 0):.4f} | "
-                    f"P.Lb=${p.get('precio_libra', 0):.4f} | "
-                    f"C.Lb=${p.get('costo_libra', 0):.4f}"
+                    f"P.Cam=${n(p.get('precio_camaron')):.4f} | "
+                    f"P.Lb=${n(p.get('precio_libra')):.4f} | "
+                    f"C.Lb=${n(p.get('costo_libra')):.4f}"
                 ))
 
         if sensi:
@@ -140,13 +146,13 @@ def panel_consola_proy_callbacks(app, prefijo=""):
             for p in sensi:
                 lineas.append(html.Div(
                     f"Día {p.get('dia')}: Gr={p.get('gr')} | "
-                    f"Lb={p.get('lb', 0):,.2f} | "
-                    f"C.Total=${p.get('costo_total', 0):,.2f} | "
-                    f"V.Total=${p.get('venta_total', 0):,.2f} | "
+                    f"Lb={n(p.get('lb')):,.2f} | "
+                    f"C.Total=${n(p.get('costo_total')):,.2f} | "
+                    f"V.Total=${n(p.get('venta_total')):,.2f} | "
                     f"Margen={p.get('margen')}% | "
-                    f"P.Cam=${p.get('precio_camaron', 0):.4f} | "
-                    f"P.Lb=${p.get('precio_libra', 0):.4f} | "
-                    f"C.Lb=${p.get('costo_libra', 0):.4f}",
+                    f"P.Cam=${n(p.get('precio_camaron')):.4f} | "
+                    f"P.Lb=${n(p.get('precio_libra')):.4f} | "
+                    f"C.Lb=${n(p.get('costo_libra')):.4f}",
                     style={"color": "#BA7517"}
                 ))
 
