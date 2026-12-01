@@ -9,7 +9,11 @@ from components.boton_cargar_doble import boton_cargar_doble_layout
 
 dash.register_page(__name__, path='/corridas', name='Corridas')
 
-def layout():
+TABS_VALIDAS = {"tab-datos", "tab-llenado"}
+
+
+def layout(tab=None, **kwargs):
+    active_tab = tab if tab in TABS_VALIDAS else "tab-datos"
     return dbc.Container([
         # Header
        # dbc.Row([
@@ -67,7 +71,7 @@ def layout():
                         ]),
                     ],fluid=True)
                     ]),
-            ], id="tabs-corridas", active_tab="tab-datos"),
+            ], id="tabs-corridas", active_tab=active_tab),
     ], fluid=True, className="py-4")
 
  

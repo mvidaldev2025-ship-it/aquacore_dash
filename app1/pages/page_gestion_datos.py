@@ -1,5 +1,5 @@
 import dash
-from dash import html
+from dash import html, Input, Output, State
 import dash_bootstrap_components as dbc
 
 from components.boton_cargar import boton_cargar_layout
@@ -21,7 +21,28 @@ from dash import dcc
 dash.register_page(__name__, path='/gestion-datos', name='Gestión de Datos')
 
 
-def layout():
+TABS_VALIDAS = {"tab-carga", "tab-historicos", "tab-factor-k", "tab-precios-bal",
+                "tab-precios-cam", "tab-estandares", "tab-estandar-curva",
+                "tab-costo-ap", "tab-params-proy"}   # tab-config (Empresas Bot) bloqueada
+
+
+# Empresas Bot: solo rol admin puede entrar; los demás la ven con candado.
+# Se dispara al renderizar la página (Input del id de las tabs).
+@dash.callback(
+    Output("tab-empresas-bot", "disabled"),
+    Output("tab-empresas-bot", "label"),
+    Input("tabs-gestion-datos", "id"),
+    State("session-store", "data"),
+)
+def permisos_empresas_bot(_, session):
+    es_admin = bool(session) and session.get("rol") == "admin"
+    if es_admin:
+        return False, "Empresas Bot"
+    return True, "Empresas Bot 🔒"
+
+
+def layout(tab=None, **kwargs):
+    active_tab = tab if tab in TABS_VALIDAS else "tab-carga"
     return dbc.Container([
         # Header
         #dbc.Row([
@@ -139,7 +160,9 @@ def layout():
             
             
             # TAB 4 - Configuración
-            dbc.Tab(label="Empresas Bot", tab_id="tab-config",
+            # Bloqueada por defecto; se desbloquea solo para rol admin (callback abajo)
+            dbc.Tab(label="Empresas Bot 🔒", tab_id="tab-config", id="tab-empresas-bot",
+                    disabled=True,
                     children=[
                         dbc.Container([
                             dbc.Row([
@@ -153,7 +176,7 @@ def layout():
                             ], className="mt-3")
                         ], fluid=True)
                     ]),
-        ], id="tabs-gestion-datos", active_tab="tab-carga"),
+        ], id="tabs-gestion-datos", active_tab=active_tab),
     ], fluid=True, className="py-4")
 
 try:

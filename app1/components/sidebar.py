@@ -13,32 +13,32 @@ MENU_SECTIONS = [
     {
         "label": "CORRIDAS",
         "items": [
-            {"nombre": "Carga de corridas",    "ruta": "/corridas",  "icono": "fas fa-upload",   "activo": True},
-            {"nombre": "Llenado de plantilla", "ruta": "/corridas",  "icono": "fas fa-file-alt", "activo": True},
+            {"nombre": "Carga de corridas",    "ruta": "/corridas", "tab": "tab-datos",   "icono": "fas fa-upload",   "activo": True},
+            {"nombre": "Llenado de plantilla", "ruta": "/corridas", "tab": "tab-llenado", "icono": "fas fa-file-alt", "activo": True},
         ]
     },
     {
         "label": "CONTROL DE COSTOS",
         "items": [
-            {"nombre": "Vista tabular",    "ruta": "/control-costos", "icono": "fas fa-table",        "activo": True},
-            {"nombre": "Vista reporte",    "ruta": "/control-costos", "icono": "fas fa-file-invoice",  "activo": True},
-            {"nombre": "Análisis",         "ruta": "/control-costos", "icono": "fas fa-chart-bar",     "activo": True},
-            {"nombre": "Seguimiento",      "ruta": "/control-costos", "icono": "fas fa-binoculars",    "activo": True},
-            {"nombre": "Simulador",        "ruta": "/control-costos", "icono": "fas fa-sliders-h",     "activo": True},
-            {"nombre": "Proyecciones",     "ruta": "/control-costos", "icono": "fas fa-chart-line",    "activo": True},
-            {"nombre": "Proy. múltiple",   "ruta": "/control-costos", "icono": "fas fa-layer-group",   "activo": True},
+            {"nombre": "Vista tabular",    "ruta": "/control-costos", "tab": "tab-tabular",      "icono": "fas fa-table",        "activo": True},
+            {"nombre": "Vista reporte",    "ruta": "/control-costos", "tab": "tab-reporte",      "icono": "fas fa-file-invoice",  "activo": True},
+            {"nombre": "Análisis",         "ruta": "/control-costos", "tab": "tab-analisis",     "icono": "fas fa-chart-bar",     "activo": True},
+            {"nombre": "Seguimiento",      "ruta": "/control-costos", "tab": "tab-seguimiento",  "icono": "fas fa-binoculars",    "activo": True},
+            {"nombre": "Simulador",        "ruta": "/control-costos", "tab": "tab-simulador",    "icono": "fas fa-sliders-h",     "activo": True},
+            {"nombre": "Proyecciones",     "ruta": "/control-costos", "tab": "tab-proyecciones", "icono": "fas fa-chart-line",    "activo": True},
+            {"nombre": "Proy. múltiple",   "ruta": "/control-costos", "icono": "fas fa-layer-group",   "activo": False},
             {"nombre": "Lotes liquidados", "ruta": "/control-costos", "icono": "fas fa-check-double",  "activo": False},
         ]
     },
     {
         "label": "GESTIÓN DE DATOS",
         "items": [
-            {"nombre": "Carga semanal",     "ruta": "/gestion-datos", "icono": "fas fa-calendar-week",  "activo": True},
-            {"nombre": "Precio balanceado", "ruta": "/gestion-datos", "icono": "fas fa-fish",            "activo": True},
-            {"nombre": "Precio camarón",    "ruta": "/gestion-datos", "icono": "fas fa-tag",             "activo": True},
-            {"nombre": "Estándares",        "ruta": "/gestion-datos", "icono": "fas fa-ruler-combined",  "activo": True},
-            {"nombre": "Estándares curva",  "ruta": "/gestion-datos", "icono": "fas fa-wave-square",     "activo": True},
-            {"nombre": "Costos AP",         "ruta": "/gestion-datos", "icono": "fas fa-coins",           "activo": True},
+            {"nombre": "Carga semanal",     "ruta": "/gestion-datos", "tab": "tab-carga",          "icono": "fas fa-calendar-week",  "activo": True},
+            {"nombre": "Precio balanceado", "ruta": "/gestion-datos", "tab": "tab-precios-bal",    "icono": "fas fa-fish",            "activo": True},
+            {"nombre": "Precio camarón",    "ruta": "/gestion-datos", "tab": "tab-precios-cam",    "icono": "fas fa-tag",             "activo": True},
+            {"nombre": "Estándares",        "ruta": "/gestion-datos", "tab": "tab-estandares",     "icono": "fas fa-ruler-combined",  "activo": True},
+            {"nombre": "Estándares curva",  "ruta": "/gestion-datos", "tab": "tab-estandar-curva", "icono": "fas fa-wave-square",     "activo": True},
+            {"nombre": "Costos AP",         "ruta": "/gestion-datos", "tab": "tab-costo-ap",       "icono": "fas fa-coins",           "activo": True},
         ]
     },
     {
@@ -65,7 +65,7 @@ def sidebar_layout():
                         html.Span(item["nombre"],
                                   style={"marginLeft": "9px"})
                     ],
-                    href=item["ruta"],
+                    href=item["ruta"] + (f"?tab={item['tab']}" if item.get("tab") else ""),
                     className="sidebar-link",
                     )
                 )
@@ -100,11 +100,11 @@ def sidebar_callbacks(app):
         if n_clicks and n_clicks % 2 == 1:
             return (
                 {"left": "-220px"},
-                {"marginTop": "56px", "marginLeft": "0",
+                {"marginTop": "calc(var(--navbar-height) + var(--demo-banner-h))", "marginLeft": "0",
                  "padding": "18px 20px", "transition": "margin-left 0.28s ease"}
             )
         return (
             {"left": "0"},
-            {"marginTop": "56px", "marginLeft": "220px",
+            {"marginTop": "calc(var(--navbar-height) + var(--demo-banner-h))", "marginLeft": "220px",
              "padding": "18px 20px", "transition": "margin-left 0.28s ease"}
         )
