@@ -15,4 +15,4 @@ class OrquestadorSensibilidad:
         def buscar_precio_fn(gramos, tipo):
             return self.orq_sim._buscar_precio(gramos, tipo, precios)
 
-        return self.procesador.procesar(data, inputs, buscar_precio_fn)
+        return self.procesador.procesar(data, inputs, buscar_precio_fn, precios=precios)

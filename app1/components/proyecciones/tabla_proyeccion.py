@@ -44,8 +44,8 @@ def _construir_tabla_html(reales):
 
     th = {"padding": "5px 8px", "backgroundColor": "#1a1a2e",
           "color": "white", "fontWeight": "500", "fontSize": "11px"}
-    td = {"padding": "5px 8px", "fontSize": "11px",
-          "borderBottom": "0.5px solid var(--color-border-tertiary)"}
+    td = {"padding": "5px 8px", "fontSize": "11px", "color": "#1a1a2e",
+          "borderBottom": "0.5px solid #cccccc"}
     td_r = {**td, "textAlign": "right"}
     
 
@@ -76,7 +76,7 @@ def _construir_tabla_html(reales):
         elif es_modelo:
             bg = "#E6F1FB"
         else:
-            bg = "inherit"
+            bg = "white"
 
         def dia_cell(r, es_ultimo_real, es_modelo, es_sensibilidad):
             contenido = [str(r.get("dia", "—"))]

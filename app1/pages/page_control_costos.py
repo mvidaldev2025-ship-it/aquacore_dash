@@ -159,6 +159,18 @@ def layout():
                                             widget_grafica_layout(prefijo="seg-ct-", titulo="Costo Total")
                                             ], width=12, className="mb-3"),
                                         ]),
+
+                                    dbc.Row([
+                                        dbc.Col([
+                                             widget_grafica_layout(prefijo="seg-anim-", titulo="Animales por m²")
+                                             ], width=12, className="mb-3"),
+                                        ]),
+
+                                    dbc.Row([
+                                        dbc.Col([
+                                            widget_grafica_layout(prefijo="seg-dgr-", titulo="Δ Gramos semanal")
+                                        ], width=12, className="mb-3"),
+                                    ]),
                                 ], width=9),
                                 dbc.Col([
                                     panel_estandar_layout(prefijo="seg-"),

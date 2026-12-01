@@ -4,22 +4,26 @@
 class CalculosSensibilidad:
 
     def cap_dia_limite(self, data, inputs):
-        num = data['venta_total'] - data['costo_larva'] - data['costo_balanceado']
+        ct_trans = data.get('costo_transferencia', 0)
+        num = data['venta_total'] - data['costo_larva'] - data['costo_balanceado'] - ct_trans
         den = inputs['dias'] * inputs['hectareas']
         return num / den if den != 0 else 0
 
     def precio_bal_limite(self, data, inputs):
-        num = data['venta_total'] - data['costo_larva'] - data['costo_cap']
+        ct_trans = data.get('costo_transferencia', 0)
+        num = data['venta_total'] - data['costo_larva'] - data['costo_cap'] - ct_trans
         den = data['libras_total'] * inputs['fca']
         return num / den if den != 0 else 0
 
     def fca_limite(self, data, inputs):
-        num = data['venta_total'] - data['costo_larva'] - data['costo_cap']
+        ct_trans = data.get('costo_transferencia', 0)
+        num = data['venta_total'] - data['costo_larva'] - data['costo_cap'] - ct_trans
         den = data['libras_total'] * inputs['precio_bal']
         return num / den if den != 0 else 0
 
     def dias_limite(self, data, inputs):
-        num = data['venta_total'] - data['costo_larva'] - data['costo_balanceado']
+        ct_trans = data.get('costo_transferencia', 0)
+        num = data['venta_total'] - data['costo_larva'] - data['costo_balanceado'] - ct_trans
         den = inputs['cap_dia'] * inputs['hectareas']
         return num / den if den != 0 else 0
 
@@ -79,3 +83,24 @@ class CalculosSensibilidad:
                     return gr, ultimo_negativo
                 ultimo_negativo = gr
             return "N/A", "N/A"
+    def buscar_talla_minima(self, precio_minimo, precios):
+        resultado = []
+        for tipo, factor in [("entero", 0.95), ("cola", 0.65)]:
+            precios_tipo = sorted(
+                [p for p in precios if p.get("tipo") == tipo],
+                key=lambda p: float(str(p.get("gr_min", 0)))
+            )
+            encontrado = False
+            for p in precios_tipo:
+                precio_neto = float(str(p.get("precio_lb", 0))) * factor
+                if precio_neto >= precio_minimo:
+                    gr_min = p.get("gr_min", "")
+                    gr_max = p.get("gr_max", "")
+                    letra = "E" if tipo == "entero" else "C"
+                    resultado.append(f"{letra}({gr_min}/{gr_max};${precio_neto:.2f})")
+                    encontrado = True
+                    break
+            if not encontrado:
+                letra = "E" if tipo == "entero" else "C"
+                resultado.append(f"{letra}(N/A)")
+        return " | ".join(resultado)

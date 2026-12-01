@@ -5,7 +5,7 @@ import dash_bootstrap_components as dbc
 
 def input_general_layout(prefijo, input_id, label, valor_default, step=0.01, tipo="number"):
     return html.Div([
-        html.Span(label, style={"fontSize": "12px", "color": "var(--color-text-secondary)"}),
+        html.Span(label, style={"fontSize": "12px", "color": "#1a1a2e"}),
         dbc.Input(
             id=f"{prefijo}input-{input_id}",
             type=tipo,

@@ -158,7 +158,7 @@ def mostrar_contenido(session):
             dash.page_container,
             id="page-content",
             style={
-                "marginTop": "56px",
+                "marginTop": "92px",
                 "marginLeft": "220px",
                 "padding": "18px 20px",
                 "paddingBottom": "38px",

@@ -6,14 +6,19 @@ class ProcesadorSensibilidad:
     def __init__(self):
         self.calculos = CalculosSensibilidad()
 
-    def procesar(self, data, inputs, buscar_precio_fn):
+    def procesar(self, data, inputs, buscar_precio_fn, precios=None):
         cap_limite     = self.calculos.cap_dia_limite(data, inputs)
         pbal_limite    = self.calculos.precio_bal_limite(data, inputs)
         fca_limite     = self.calculos.fca_limite(data, inputs)
         dias_limite    = self.calculos.dias_limite(data, inputs)
         sob_eng_lim, _ = self.calculos.sobrevivencia_limite(data, inputs)
-        gr_pos, gr_neg = self.calculos.gramos_pesca_limite(data, inputs, buscar_precio_fn)
         gramos_actual  = next((ev['gramos'] for ev in data['eventos'] if 'Pesca' in ev['label']), 0)
+
+        venta_raleos = sum(ev['venta'] for ev in data['eventos'] if 'Raleo' in ev['label'])
+        libras_pesca = next((ev['libras'] for ev in data['eventos'] if 'Pesca' in ev['label']), 0)
+        precio_min_pesca = (data['costo_total'] - venta_raleos) / libras_pesca if libras_pesca else 0
+        talla_pesca = self.calculos.buscar_talla_minima(precio_min_pesca, precios or [])
+        talla_promedio = self.calculos.buscar_talla_minima(data['costo_libra'], precios or [])
 
         def variacion(actual, limite):
             if actual == 0:
@@ -29,13 +34,6 @@ class ProcesadorSensibilidad:
             elif pct <= 20:
                 return "naranja"
             return "verde"
-
-        if gr_pos == "N/A":
-            limite_gr = "N/A"
-            var_gr = 0
-        else:
-            limite_gr = f"{gr_pos:.1f} → {gr_neg:.1f}"
-            var_gr = variacion(gramos_actual, gr_pos)
 
         resultados = [
             {
@@ -76,9 +74,16 @@ class ProcesadorSensibilidad:
             {
                 "variable":  "Gramos pesca",
                 "actual":    f"{gramos_actual:.2f}",
-                "limite":    limite_gr,
-                "variacion": var_gr,
-                "color":     color(var_gr)
+                "limite":    talla_pesca,
+                "variacion": 0,
+                "color":     "verde"
+            },
+            {
+                "variable":  "Gr promedio pond.",
+                "actual":    f"{data['gramos_neto']:.2f}",
+                "limite":    talla_promedio,
+                "variacion": 0,
+                "color":     "verde"
             },
         ]
 

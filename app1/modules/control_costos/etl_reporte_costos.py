@@ -86,6 +86,7 @@ class EtlReporteCostos:
         """
         import datetime
         df = df.copy()
+        df = df.astype(object)
         # Quitar solo columnas internas
         df = df.drop(columns=["id", "fecha_carga", "ESTADO",
                                   ], errors="ignore")
