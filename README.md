@@ -24,6 +24,44 @@ Errores encontrados probando el demo en vivo y corregidos en esta rama (`fix/dem
 
 Todo se probó en local con Chrome: navbar, ☰, sub-menús, consola de Proyecciones sin errores, candados, y Empresas Bot como admin y como operador.
 
+#### Cómo desplegar esta rama (servidor, por PuTTY)
+
+1. **Antes de nada:** fusionar esta rama en `main` (pull request en GitHub).
+2. **Verificar el servidor:**
+   ```bash
+   cd /var/www/aquacore_dash
+   git status                            # debe estar limpio; si hay cambios, PARAR
+   git log -1 --oneline                  # ANOTAR este hash (para volver atrás)
+   git fetch origin
+   git log --oneline HEAD..origin/main   # solo deben salir los commits de esta rama
+   docker ps --filter name=aquacore_dash # el contenedor debe estar "Up"
+   ```
+3. **Respaldar la base del contenedor** (el `build` la reemplaza por la de git):
+   ```bash
+   mkdir -p ~/backups
+   docker cp aquacore_dash:/app/Base_de_Datos/Aquacore_Mig.db ~/backups/Aquacore_Mig_$(date +%F_%H%M).db
+   ```
+4. **Desplegar:**
+   ```bash
+   git pull --ff-only && docker-compose build && docker-compose up -d
+   docker logs --tail 50 aquacore_dash   # no debe haber Traceback
+   ```
+5. **Si algo sale mal, volver atrás:**
+   ```bash
+   git reset --hard <HASH_ANOTADO> && docker-compose build && docker-compose up -d
+   ```
+
+#### Comprobar después del deploy (en el navegador)
+
+- [ ] La barra roja se ve y **debajo** está el navbar completo: ☰, logo AquaCore, usuario y botón de apagar.
+- [ ] ☰ esconde y muestra el sidebar.
+- [ ] "Cerrar sesión" pide confirmación y cierra la sesión.
+- [ ] Proyecciones → GOLDCAMARON / BALOSA / 001 L04 / P11 → Consultar: la **Consola de parámetros** muestra texto. En la consola del navegador (F12) no aparece ningún error 500.
+- [ ] Cada sub-menú del sidebar (Análisis, Seguimiento, Llenado de plantilla, Costos AP…) abre **su** pestaña.
+- [ ] Proy. múltiple y Lotes liquidados: grises con 🔒 en el sidebar; sus pestañas tienen 🔒 y no se abren.
+- [ ] Empresas Bot: con un usuario **admin** se abre sin candado; con un usuario **operador** (p. ej. el de demo) sale con 🔒 y no se abre.
+- [ ] Vista Tabular, Vista por Reporte y Seguimiento consultan y muestran datos.
+
 #### Pendiente (no incluido en esta rama)
 
 - **Seguridad:** `crear_usuarios.py` tiene contraseñas en texto plano en el repo. Hay que cambiarlas y sacar el archivo del repo.
