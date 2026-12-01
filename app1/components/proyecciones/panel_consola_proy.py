@@ -116,10 +116,8 @@ def panel_consola_proy_callbacks(app, prefijo=""):
             ))
 
         # Proyecciones
-        modelo, sensi = [], []
-        if proyeccion:
-            modelo = [p for p in proyeccion if not p.get("sensibilidad")]
-            sensi  = [p for p in proyeccion if p.get("sensibilidad")]
+        modelo = [p for p in (proyeccion or []) if not p.get("sensibilidad")]
+        sensi  = [p for p in (proyeccion or []) if p.get("sensibilidad")]
 
         if modelo:
             lineas.append(html.Hr(style={"borderColor": "var(--color-border-tertiary)", "margin": "6px 0"}))

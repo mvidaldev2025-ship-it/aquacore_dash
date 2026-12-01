@@ -35,19 +35,19 @@ class ProcesadorProporcion:
 
             filas_html.append(html.Tr([
                 html.Td(fila["item"], style={"padding": "7px 12px", "paddingLeft": indent,
-                        "borderBottom": "0.5px solid #eee", "fontWeight": bold,
+                        "borderBottom": "0.5px solid #eee", "fontWeight": bold, "color": "#1a1a2e",
                         "backgroundColor": bg, "fontSize": "12px"}),
                 html.Td(f"{fila['valor']:,.2f}", style={"padding": "7px 12px", "textAlign": "right",
-                        "borderBottom": "0.5px solid #eee", "fontWeight": bold,
+                        "borderBottom": "0.5px solid #eee", "fontWeight": bold, "color": "#1a1a2e",
                         "backgroundColor": bg, "fontSize": "12px"}),
                 html.Td(f"{fila['proporcion']:.2f}%", style={"padding": "7px 12px", "textAlign": "right",
-                        "borderBottom": "0.5px solid #eee", "fontWeight": bold,
+                        "borderBottom": "0.5px solid #eee", "fontWeight": bold, "color": "#1a1a2e",
                         "backgroundColor": bg, "fontSize": "12px"}),
                 html.Td(f"{fila['usd_lb']:.2f}", style={"padding": "7px 12px", "textAlign": "right",
-                        "borderBottom": "0.5px solid #eee", "fontWeight": bold,
+                        "borderBottom": "0.5px solid #eee", "fontWeight": bold, "color": "#1a1a2e",
                         "backgroundColor": bg, "fontSize": "12px"}),
                 html.Td(f"{fila['ha_dia']:.2f}", style={"padding": "7px 12px", "textAlign": "right",
-                        "borderBottom": "0.5px solid #eee", "fontWeight": bold,
+                        "borderBottom": "0.5px solid #eee", "fontWeight": bold, "color": "#1a1a2e",
                         "backgroundColor": bg, "fontSize": "12px"}),
             ]))
 

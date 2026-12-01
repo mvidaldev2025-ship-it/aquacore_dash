@@ -68,4 +68,4 @@ Todo se probó en local con Chrome: navbar, ☰, sub-menús, consola de Proyecci
 - **Seguridad:** el rol se guarda en la sesión del navegador. Para la versión final hay que validarlo en el servidor.
 - **Datos:** sobrevivencia de más del 100% y el día 11 duplicado en la tabla de Proyecciones (corrida 001 L04, P11).
 - **Visual:** tablas AG Grid con fondo blanco y "No Rows To Show" en inglés, textos "en construcción" poco legibles, "Params. Proyección" sin cabecera.
-- **Infraestructura:** el `.gitignore` no funciona (las reglas van entre comillas), y la base `.db` está en git y dentro de la imagen Docker. Cada deploy reemplaza la base del demo.
+- **Infraestructura:** la base `.db` está en git y dentro de la imagen Docker, así que cada deploy reemplaza la base del demo. (El `.gitignore` ya lo arregló Marcos en `c632f45`.)

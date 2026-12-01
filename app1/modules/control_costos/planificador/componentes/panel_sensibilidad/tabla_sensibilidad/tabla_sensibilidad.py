@@ -27,11 +27,11 @@ def tabla_sensibilidad_layout(sensibilidad):
             html.Td([
                 html.Span("●", style={"color": color, "marginRight": "5px"}),
                 item["variable"]
-            ], style={"fontSize": "12px", "color": "var(--color-text-secondary)"}),
+            ], style={"fontSize": "12px", "color": "#555555"}),
             html.Td(item["actual"],
-                    style={"fontSize": "12px", "textAlign": "right"}),
+                    style={"fontSize": "12px", "textAlign": "right", "color": "#1a1a2e"}),
             html.Td(item["limite"],
-                    style={"fontSize": "12px", "textAlign": "right", "fontWeight": "500"}),
+                    style={"fontSize": "12px", "textAlign": "right", "fontWeight": "500", "color": "#1a1a2e"}),
             html.Td(f"{signo}{item['variacion']:.1f}%",
                     style={"fontSize": "12px", "textAlign": "right",
                            "color": color, "fontWeight": "500"}),
@@ -43,36 +43,26 @@ def tabla_sensibilidad_layout(sensibilidad):
                         "borderRadius": "4px",
                         "background": color
                     }),
-                    style={"width": "100%", "background": "var(--color-background-secondary)",
+                    style={"width": "100%", "background": "#eeeeee",
                            "borderRadius": "4px", "height": "8px"}
                 ),
                 style={"width": "80px", "padding": "6px 10px"}
             )
-        ], style={"background": bg, "borderBottom": "0.5px solid var(--color-border-tertiary)"})
+        ], style={"background": bg, "borderBottom": "0.5px solid #dddddd"})
 
     return html.Div([
         html.Div("Punto de quiebre por variable",
-                 style={"fontSize": "12px", "fontWeight": "500", "marginBottom": "8px"}),
+                 style={"fontSize": "12px", "fontWeight": "500", "marginBottom": "8px", "color": "#1a1a2e"}),
         html.Table([
             html.Thead(html.Tr([
-                html.Th("Variable", style={"fontSize": "11px", "textAlign": "left",
-                                           "padding": "6px 10px",
-                                           "borderBottom": "1px solid var(--color-border-strong)"}),
-                html.Th("Actual",   style={"fontSize": "11px", "textAlign": "right",
-                                           "padding": "6px 10px",
-                                           "borderBottom": "1px solid var(--color-border-strong)"}),
-                html.Th("Límite",   style={"fontSize": "11px", "textAlign": "right",
-                                           "padding": "6px 10px",
-                                           "borderBottom": "1px solid var(--color-border-strong)"}),
-                html.Th("Variación", style={"fontSize": "11px", "textAlign": "right",
-                                            "padding": "6px 10px",
-                                            "borderBottom": "1px solid var(--color-border-strong)"}),
-                html.Th("Margen",   style={"fontSize": "11px", "textAlign": "left",
-                                           "padding": "6px 10px",
-                                           "borderBottom": "1px solid var(--color-border-strong)"}),
+                html.Th("Variable",  style={"fontSize": "11px", "textAlign": "left",  "padding": "6px 10px", "borderBottom": "1px solid #cccccc", "color": "#1a1a2e"}),
+                html.Th("Actual",    style={"fontSize": "11px", "textAlign": "right", "padding": "6px 10px", "borderBottom": "1px solid #cccccc", "color": "#1a1a2e"}),
+                html.Th("Límite",    style={"fontSize": "11px", "textAlign": "right", "padding": "6px 10px", "borderBottom": "1px solid #cccccc", "color": "#1a1a2e"}),
+                html.Th("Variación", style={"fontSize": "11px", "textAlign": "right", "padding": "6px 10px", "borderBottom": "1px solid #cccccc", "color": "#1a1a2e"}),
+                html.Th("Margen",    style={"fontSize": "11px", "textAlign": "left",  "padding": "6px 10px", "borderBottom": "1px solid #cccccc", "color": "#1a1a2e"}),
             ])),
             html.Tbody([fila(item) for item in sensibilidad])
         ], style={"width": "100%", "borderCollapse": "collapse"})
-    ], style={"background": "var(--color-background-card)",
-              "border": "0.5px solid var(--color-border-tertiary)",
+    ], style={"background": "white",
+              "border": "0.5px solid #dddddd",
               "borderRadius": "8px", "padding": "10px 14px"})

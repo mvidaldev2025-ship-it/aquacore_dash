@@ -1,6 +1,8 @@
-"__pycache__/" 
-"*.pyc" 
-".spyproject/" 
-"Base_de_Datos/" 
-"*.db" 
-".env" 
+__pycache__/
+*.pyc
+*.pyo
+.spyproject/
+Base_de_Datos/
+*.db
+.env
+Base_de_Datos/

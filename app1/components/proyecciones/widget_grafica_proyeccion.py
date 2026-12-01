@@ -58,7 +58,7 @@ def _figura_vacia():
                    showline=True, linewidth=1, linecolor="black", mirror=True,
                    color="gray"),
         legend=dict(orientation="h", yanchor="bottom", y=-0.35,
-                    xanchor="left", x=0, font=dict(size=11)),
+                    xanchor="left", x=0, font=dict(size=11, color="#ffffff")),
         showlegend=True
     )
     return fig
@@ -164,7 +164,7 @@ def widget_grafica_proyeccion_callbacks(app, prefijo="",
                       title="Días", color="gray"),
             yaxis=yaxis_cfg,
             legend=dict(orientation="h", yanchor="bottom", y=-0.35,
-                       xanchor="left", x=0, font=dict(size=11)),
+                       xanchor="left", x=0, font=dict(size=11, color="#ffffff")),
             showlegend=True
         )
         return fig

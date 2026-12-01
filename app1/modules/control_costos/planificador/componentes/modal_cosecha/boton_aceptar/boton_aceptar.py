@@ -52,6 +52,8 @@ def boton_aceptar_callbacks(app, prefijo="", orquestador=None):
         State(f"{prefijo}gr-pesca", "value"),
         State(f"{prefijo}precio-pesca", "value"),
         State(f"{prefijo}tipo-pesca", "value"),
+        State(f"{prefijo}switch-usar-precria", "value"),
+        State(f"{prefijo}store-datos-precria", "data"),
         prevent_initial_call=True
     )
     def aceptar(n, cap_dia, fca, precio_bal, cam_pre, cam_eng, precio_larva,
@@ -105,5 +107,31 @@ def boton_aceptar_callbacks(app, prefijo="", orquestador=None):
             "tipo":   tipo_p
         })
 
+        # Los ultimos 2 args son switch y store_precria
+        switch_precria = args[-2]
+        store_precria  = args[-1]
+        usar_precria = bool(switch_precria)
+
+        if usar_precria and not store_precria:
+            return no_update, "Calcule precria primero", True, True
+
         resultado = orquestador.calcular(inputs, eventos_raw, desde_bd)
+        resultado["hectareas"] = hectareas
+        resultado["dias"] = dias
+
+        if usar_precria and store_precria:
+            costo_total_pre = store_precria.get("costo_total_pre", 0)
+            costo_transferencia = costo_total_pre - resultado["costo_larva"]
+            resultado["costo_transferencia"] = round(costo_transferencia, 2)
+            resultado["costo_total"] = round(
+                resultado["costo_larva"] + resultado["costo_balanceado"]
+                + resultado["costo_cap"] + costo_transferencia, 2)
+            lt = resultado["libras_total"]
+            ct = resultado["costo_total"]
+            vt = resultado["venta_total"]
+            resultado["costo_libra"] = round(ct / lt, 4) if lt else 0
+            resultado["resultado"]   = round(vt - ct, 2)
+            resultado["roe"]         = round((vt - ct) / ct * 100, 2) if ct else 0
+            resultado["roe_anual"]   = round(resultado["roe"] * 365 / dias, 2) if dias else 0
+
         return resultado, "", False, False
