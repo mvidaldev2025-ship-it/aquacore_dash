@@ -170,7 +170,7 @@ def mostrar_contenido(session):
             }
         ),
         html.Footer(
-            html.Span("Desarrollado por Marco Vidal Falconi — AquaCore © 2025-2026"),
+            html.Span("Desarrollado por GenTech — AquaCore © 2025-2026"),
             className="aqua-footer",
         ),
     ])
