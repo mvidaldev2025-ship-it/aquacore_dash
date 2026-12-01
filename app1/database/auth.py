@@ -1,6 +1,24 @@
 # C:\Aquacore_Dash\app1\database\auth.py
+import os
+import secrets
 import sqlite3
+
+from werkzeug.security import generate_password_hash, check_password_hash
+
 from database.db import DB_PATH
+
+# Las contraseñas se guardan cifradas (hash). Nunca escribir contraseñas en el código:
+# el admin inicial toma su clave de la variable de entorno AQUACORE_ADMIN_PASSWORD
+# (archivo .env en el servidor, fuera de git).
+_PREFIJOS_HASH = ("scrypt:", "pbkdf2:")
+
+
+def _es_hash(valor: str) -> bool:
+    return isinstance(valor, str) and valor.startswith(_PREFIJOS_HASH)
+
+
+def _hash(password: str) -> str:
+    return generate_password_hash(password)
 
 
 def get_connection():
@@ -23,10 +41,24 @@ def init_usuarios():
     """)
     cur = conn.execute("SELECT COUNT(*) FROM usuarios")
     if cur.fetchone()[0] == 0:
-        conn.execute("""
-            INSERT INTO usuarios (username, password, nombre, rol)
-            VALUES ('admin', 'admin123', 'Administrador', 'admin')
-        """)
+        password = os.environ.get("AQUACORE_ADMIN_PASSWORD", "").strip()
+        generada = not password
+        if generada:
+            password = secrets.token_urlsafe(12)
+        conn.execute(
+            "INSERT INTO usuarios (username, password, nombre, rol) VALUES (?,?,?,?)",
+            ("admin", _hash(password), "Administrador", "admin"),
+        )
+        if generada:
+            # Solo se muestra una vez, en los logs del servidor (docker logs).
+            print("[AquaCore] Usuario 'admin' creado con contraseña temporal: "
+                  f"{password}  -> cámbiela o defina AQUACORE_ADMIN_PASSWORD.", flush=True)
+
+    # Migración: cifrar contraseñas que aún estén en texto plano
+    for row in conn.execute("SELECT id, password FROM usuarios").fetchall():
+        if not _es_hash(row["password"]):
+            conn.execute("UPDATE usuarios SET password=? WHERE id=?",
+                         (_hash(row["password"]), row["id"]))
     conn.commit()
     conn.close()
 
@@ -35,17 +67,17 @@ def validar_login(username: str, password: str):
     if not username or not password:
         return None
     conn = get_connection()
-    cur = conn.execute("""
-        SELECT id, username, nombre, rol
+    row = conn.execute("""
+        SELECT id, username, nombre, rol, password
         FROM   usuarios
         WHERE  username = ?
-          AND  password = ?
           AND  activo   = 1
-    """, (username.strip(), password))
-    row = cur.fetchone()
+    """, (username.strip(),)).fetchone()
     conn.close()
-    if row:
-        return dict(row)
+    if row and _es_hash(row["password"]) and check_password_hash(row["password"], password):
+        usuario = dict(row)
+        usuario.pop("password")          # nunca enviar el hash al navegador
+        return usuario
     return None
 
 
@@ -56,7 +88,7 @@ def cambiar_password(username: str, password_actual: str, password_nueva: str):
         return False, "La contraseña debe tener al menos 4 caracteres"
     conn = get_connection()
     conn.execute("UPDATE usuarios SET password=? WHERE username=?",
-                 (password_nueva, username))
+                 (_hash(password_nueva), username))
     conn.commit()
     conn.close()
     return True, "Contraseña actualizada correctamente"
@@ -73,7 +105,7 @@ def listar_usuarios():
 def crear_usuario(username: str, password: str, nombre: str, rol: str = "operador"):
     conn = get_connection()
     conn.execute("INSERT INTO usuarios (username, password, nombre, rol) VALUES (?,?,?,?)",
-                 (username.strip(), password, nombre.strip(), rol))
+                 (username.strip(), _hash(password), nombre.strip(), rol))
     conn.commit()
     conn.close()
 
@@ -82,7 +114,7 @@ def actualizar_usuario(id_usr: int, nombre: str, password: str, rol: str, activo
     conn = get_connection()
     if password:
         conn.execute("UPDATE usuarios SET nombre=?, password=?, rol=?, activo=? WHERE id=?",
-                     (nombre, password, rol, activo, id_usr))
+                     (nombre, _hash(password), rol, activo, id_usr))
     else:
         conn.execute("UPDATE usuarios SET nombre=?, rol=?, activo=? WHERE id=?",
                      (nombre, rol, activo, id_usr))

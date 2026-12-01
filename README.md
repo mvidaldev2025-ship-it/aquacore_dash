@@ -7,7 +7,38 @@ App Dash para la gestión de camaroneras: corridas, control de costos, proyeccio
 
 ---
 
+## Usuarios y contraseñas
+
+> **Nunca escribir usuarios ni contraseñas en el código ni en este README: el repo es público.**
+
+- Las contraseñas se guardan **cifradas** (hash `scrypt`) en la tabla `usuarios`.
+- El **admin inicial** se crea al arrancar solo si no hay usuarios, con la clave de la variable `AQUACORE_ADMIN_PASSWORD`.
+  En el servidor va en `/var/www/aquacore_dash/.env`, que **no se sube a git**:
+  ```bash
+  echo 'AQUACORE_ADMIN_PASSWORD=<clave-nueva-larga>' > /var/www/aquacore_dash/.env
+  chmod 600 /var/www/aquacore_dash/.env
+  ```
+  Si no existe, se genera una clave al azar y se muestra **una sola vez** en `docker logs aquacore_dash`.
+- **Crear un usuario o cambiar su contraseña** (el script pregunta los datos; no se escriben en ningún archivo):
+  ```bash
+  docker exec -it aquacore_dash python crear_usuarios.py
+  ```
+- ⚠️ Como la base va dentro de la imagen Docker, **después de cada deploy hay que volver a crear los usuarios** (salvo el admin inicial), hasta que la base se guarde en un volumen.
+
+---
+
 ## Historial de cambios
+
+### 2026-12-01: Usuarios y contraseñas fuera del código
+
+| Antes | Ahora | Archivos |
+|---|---|---|
+| Las contraseñas se guardaban tal cual en la base | Se guardan cifradas (hash). Las que ya existen se cifran solas al arrancar | `app1/database/auth.py` |
+| El admin inicial tenía una clave fija escrita en el código | La clave viene de `AQUACORE_ADMIN_PASSWORD` (`.env` en el servidor) o se genera al azar | `app1/database/auth.py`, `docker-compose.yml` |
+| `crear_usuarios.py` tenía usuarios y claves escritos | Pregunta usuario, rol y contraseña al ejecutarlo | `crear_usuarios.py` |
+| La copia de código tenía la clave fija | Borrada | `todo_mi_aquacore_dash.txt` |
+
+**Al desplegar:** usar **contraseñas nuevas**. Las anteriores siguen en el historial público de git y ya no son seguras.
 
 ### 2026-12-01: Correcciones para presentar el demo (MVP)
 
@@ -63,7 +94,7 @@ Todo se probó en local con Chrome: navbar, ☰, sub-menús, consola de Proyecci
 
 #### Pendiente (no incluido en estas correcciones)
 
-- **Seguridad:** `crear_usuarios.py` tiene contraseñas en texto plano en el repo. Hay que cambiarlas y sacar el archivo del repo.
+- **Seguridad:** el repo es público y las contraseñas viejas siguen en el historial de git. Cambiarlas todas al desplegar y valorar pasar el repo a privado.
 - **Seguridad:** el rol se guarda en la sesión del navegador. Para la versión final hay que validarlo en el servidor.
 - **Datos:** sobrevivencia de más del 100% y el día 11 duplicado en la tabla de Proyecciones (corrida 001 L04, P11).
 - **Visual:** tablas AG Grid con fondo blanco y "No Rows To Show" en inglés, textos "en construcción" poco legibles, "Params. Proyección" sin cabecera.

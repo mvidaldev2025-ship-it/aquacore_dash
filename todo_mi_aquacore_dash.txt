@@ -7410,7 +7410,7 @@ def init_usuarios():
     if cur.fetchone()[0] == 0:
         conn.execute("""
             INSERT INTO usuarios (username, password, nombre, rol)
-            VALUES ('admin', 'admin123', 'Administrador', 'admin')
+            -- (contraseña eliminada: ver app1/database/auth.py, se toma de AQUACORE_ADMIN_PASSWORD)
         """)
     conn.commit()
     conn.close()

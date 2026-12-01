@@ -7,3 +7,7 @@ services:
     restart: always
     ports:
       - "8051:8051"
+    environment:
+      # Clave del admin inicial. Se define en /var/www/aquacore_dash/.env (NO se sube a git):
+      #   AQUACORE_ADMIN_PASSWORD=...
+      - AQUACORE_ADMIN_PASSWORD=${AQUACORE_ADMIN_PASSWORD:-}
