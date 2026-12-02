@@ -235,13 +235,13 @@ widget_grafica_callbacks(app, prefijo="seg-gr-", orquestador=orquestador_grafica
     col_eje_x="EDAD (EN PISCINA)", cols_reales={"gramos": "GRAMOS PROMEDIO"},
     fns_estandar={"Estándar": lambda est, dias: [round(est["peso_inicial_gr"] + est["gr_dia"] * d, 2) for d in dias]
                   if est and "peso_inicial_gr" in est and "gr_dia" in est else []},
-    yrange=None, panel_store_id="seg-pe-store-ajustado")
+    yrange=None, panel_store_id="seg-pe-store-ajustado", desde_cero=True)
 
 widget_grafica_callbacks(app, prefijo="seg-sob-", orquestador=orquestador_graficas, trigger_id="seg-fg-trigger",
     col_eje_x="EDAD (EN PISCINA)", cols_reales={"sobrevivencia": "SOBREVIVENCIA (TRANSFERIDA)"},
     fns_estandar={"Estándar": lambda est, dias: [round(1 - est["mortalidad_dia"] * d, 4) for d in dias]
                   if est and "mortalidad_dia" in est else []},
-    yrange=[0.5, 1.05], panel_store_id="seg-pe-store-ajustado")
+    yrange=[0, 1.05], panel_store_id="seg-pe-store-ajustado")
 
 widget_grafica_callbacks(app, prefijo="seg-cl-", orquestador=orquestador_graficas, trigger_id="seg-fg-trigger",
     col_eje_x="EDAD (EN PISCINA)", cols_reales={"costo_libra": "COSTO LIBRA"},
@@ -271,7 +271,7 @@ widget_grafica_callbacks(app, prefijo="seg-anim-", orquestador=orquestador_grafi
         round(est["larvas_engorde_m2"] * (1 - est["mortalidad_dia"] * d), 4)
         if d > 0 else float(est.get("larvas_engorde_m2", 0))
         for d in dias] if est and "larvas_engorde_m2" in est else []},
-    yrange=None, panel_store_id="seg-pe-store-ajustado")
+    yrange=None, panel_store_id="seg-pe-store-ajustado", desde_cero=True)
 
 widget_grafica_callbacks(app, prefijo="seg-dgr-", orquestador=orquestador_graficas, trigger_id="seg-fg-trigger",
     col_eje_x="EDAD (EN PISCINA)", cols_reales={"delta_gr": "GRAMOS PROMEDIO"},

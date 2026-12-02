@@ -86,7 +86,8 @@ def construir_figura(datos_piscinas: dict,
                      liquidada: bool,
                      colores_reales: list = None,
                      colores_std: list = None,
-                     yrange: list = None):
+                     yrange: list = None,
+                     desde_cero: bool = False):
     colores_reales = colores_reales or COLORES_REALES
     colores_std    = colores_std    or COLORES_STD
     fig = go.Figure()
@@ -150,7 +151,7 @@ def construir_figura(datos_piscinas: dict,
             valores_y.extend(v for v in vals_std if v is not None)
             
         if valores_y:
-            y_min = min(valores_y)
+            y_min = 0 if desde_cero else min(valores_y)
             y_max = max(valores_y)
             rango = y_max - y_min
             padding = rango * 0.15 if rango > 0 else abs(y_max) * 0.1 or 1
@@ -269,6 +270,7 @@ def widget_grafica_callbacks(app, prefijo="", orquestador=None,
                               panel_store_id: str = None,
                               panel_economico_store_id: str = None,
                               fn_datos=None,
+            desde_cero: bool = False,
                               ):
 
     # CALLBACK 1 — Trigger → llenar store
@@ -353,6 +355,7 @@ def widget_grafica_callbacks(app, prefijo="", orquestador=None,
             "cols_reales": cols_reales,
             "liquidada": liquidada,
             "yrange": yrange,
+            "desde_cero": desde_cero,
             "estandar": estandar
             }
     # CALLBACK 2 — Store → figura
@@ -370,7 +373,8 @@ def widget_grafica_callbacks(app, prefijo="", orquestador=None,
             curvas_std=data["curvas_std"],
             cols_reales=data["cols_reales"],
             liquidada=data["liquidada"],
-            yrange=data.get("yrange")
+            yrange=data.get("yrange"),
+            desde_cero=data.get("desde_cero", False)
         )
 
     # CALLBACK 3 — Panel bio → recalcular curvas bio
