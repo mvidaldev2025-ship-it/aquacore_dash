@@ -62,7 +62,7 @@ def _figura_vacia():
                    zeroline=True, zerolinecolor="rgba(255,255,255,0.3)", zerolinewidth=1,
                    color="white"),
         legend=dict(orientation="h", yanchor="bottom", y=-0.35,
-                    xanchor="left", x=0, font=dict(size=11)),
+                    xanchor="left", x=0, font=dict(size=11, color="white")),
         showlegend=True
     )
     return fig
@@ -166,7 +166,7 @@ def construir_figura(datos_piscinas: dict,
                      title="Días", color="white"),
         yaxis=yaxis_cfg,
         legend=dict(orientation="h", yanchor="bottom", y=-0.35,
-                    xanchor="left", x=0, font=dict(size=11)),
+                    xanchor="left", x=0, font=dict(size=11, color="white")),
         showlegend=True
     )
     return fig
