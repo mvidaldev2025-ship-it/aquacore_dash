@@ -275,7 +275,7 @@ widget_grafica_callbacks(app, prefijo="seg-anim-", orquestador=orquestador_grafi
 
 widget_grafica_callbacks(app, prefijo="seg-dgr-", orquestador=orquestador_graficas, trigger_id="seg-fg-trigger",
     col_eje_x="EDAD (EN PISCINA)", cols_reales={"delta_gr": "GRAMOS PROMEDIO"},
-    fns_estandar={"Estandar": lambda est, dias: [round(est["gr_dia"], 4)] * len(dias)
+    fns_estandar={"Estandar": lambda est, dias: [round(est["gr_dia"] * 7, 4)] * len(dias)
                   if est and "gr_dia" in est else []},
     yrange=None, panel_store_id="seg-pe-store-ajustado")
 
