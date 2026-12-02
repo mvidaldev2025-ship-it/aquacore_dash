@@ -104,6 +104,16 @@ class ProcesadorGraficas:
                             
 
 
+            # Calcular Delta Gramos semanal
+            for pisc, datos in datos_por_piscina.items():
+                if "delta_gr" in cols_metricas:
+                    grs = datos.get("delta_gr", [])
+                    datos["delta_gr"] = [None] + [
+                        round(float(grs[i]) - float(grs[i-1]), 4)
+                        if grs[i] is not None and grs[i-1] is not None else None
+                        for i in range(1, len(grs))
+                    ]
+
             # Calcular proyección por piscina si liquidada
             for pisc, datos in datos_por_piscina.items():
                 datos["proyeccion"] = {}

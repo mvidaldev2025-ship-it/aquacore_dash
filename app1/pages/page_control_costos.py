@@ -176,6 +176,18 @@ def layout(tab=None, **kwargs):
                                             widget_grafica_layout(prefijo="seg-dgr-", titulo="Δ Gramos semanal")
                                         ], width=12, className="mb-3"),
                                     ]),
+
+                                    dbc.Row([
+                                        dbc.Col([
+                                            widget_grafica_layout(prefijo="seg-dlb-", titulo="Δ Lb/Ha semanal")
+                                        ], width=12, className="mb-3"),
+                                    ]),
+
+                                    dbc.Row([
+                                        dbc.Col([
+                                            widget_grafica_layout(prefijo="seg-dfca-", titulo="Δ FCA semanal")
+                                        ], width=12, className="mb-3"),
+                                    ]),
                                 ], width=9),
                                 dbc.Col([
                                     panel_estandar_layout(prefijo="seg-"),

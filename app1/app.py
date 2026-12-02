@@ -264,6 +264,79 @@ widget_grafica_callbacks(app, prefijo="seg-ct-", orquestador=orquestador_grafica
         eco.get("tipo", "entero") if eco else "entero"),
     yrange=None, panel_store_id="seg-pe-store-ajustado", panel_economico_store_id="seg-pe2-store-economico")
 
+# Graficas seguimiento - Animales por m2 y deltas
+widget_grafica_callbacks(app, prefijo="seg-anim-", orquestador=orquestador_graficas, trigger_id="seg-fg-trigger",
+    col_eje_x="EDAD (EN PISCINA)", cols_reales={"animales_m2": "ANIMALES POR M2"},
+    fns_estandar={"Estandar": lambda est, dias: [
+        round(est["larvas_engorde_m2"] * (1 - est["mortalidad_dia"] * d), 4)
+        if d > 0 else float(est.get("larvas_engorde_m2", 0))
+        for d in dias] if est and "larvas_engorde_m2" in est else []},
+    yrange=None, panel_store_id="seg-pe-store-ajustado")
+
+widget_grafica_callbacks(app, prefijo="seg-dgr-", orquestador=orquestador_graficas, trigger_id="seg-fg-trigger",
+    col_eje_x="EDAD (EN PISCINA)", cols_reales={"delta_gr": "GRAMOS PROMEDIO"},
+    fns_estandar={"Estandar": lambda est, dias: [round(est["gr_dia"], 4)] * len(dias)
+                  if est and "gr_dia" in est else []},
+    yrange=None, panel_store_id="seg-pe-store-ajustado")
+
+def _obtener_delta_lb_ha(trigger, _eco):
+    datos_raw = orquestador_graficas.obtener_datos_grafica(
+        empresa=trigger["empresa"], sector=trigger["sector"],
+        corrida=trigger["corrida"], piscinas=trigger["piscinas"],
+        col_eje_x="EDAD (EN PISCINA)",
+        cols_metricas={"_bio": "BIOMASA TOTAL (PESCA+PROYECTADA)"}
+    )
+    if not datos_raw:
+        return None
+    ha = orquestador_graficas.obtener_hectareas(
+        trigger["empresa"], trigger["sector"], trigger["corrida"], trigger["piscinas"]
+    )
+    ha = float(ha) if ha and float(ha) > 0 else 1.0
+    for pisc_data in datos_raw["piscinas"].values():
+        bios = pisc_data.get("_bio", [])
+        pisc_data["delta_lb_ha"] = [None] + [
+            round((float(bios[i]) - float(bios[i-1])) / ha, 4)
+            if bios[i] is not None and bios[i-1] is not None else None
+            for i in range(1, len(bios))
+        ]
+    return datos_raw
+
+widget_grafica_callbacks(app, prefijo="seg-dlb-", orquestador=orquestador_graficas, trigger_id="seg-fg-trigger",
+    col_eje_x="EDAD (EN PISCINA)", cols_reales={"delta_lb_ha": "delta_lb_ha"},
+    fns_estandar=None, yrange=None, panel_store_id="seg-pe-store-ajustado",
+    fn_datos=_obtener_delta_lb_ha)
+
+def _obtener_delta_fca(trigger, _eco):
+    datos_raw = orquestador_graficas.obtener_datos_grafica(
+        empresa=trigger["empresa"], sector=trigger["sector"],
+        corrida=trigger["corrida"], piscinas=trigger["piscinas"],
+        col_eje_x="EDAD (EN PISCINA)",
+        cols_metricas={"_bal": "LIBRAS BALANCEADO TOTAL", "_bio": "BIOMASA TOTAL (PESCA+PROYECTADA)"}
+    )
+    if not datos_raw:
+        return None
+    for pisc_data in datos_raw["piscinas"].values():
+        bals = pisc_data.get("_bal", [])
+        bios = pisc_data.get("_bio", [])
+        delta_fca = [None]
+        for i in range(1, len(bals)):
+            try:
+                d_bal = float(bals[i]) - float(bals[i-1]) if bals[i] is not None and bals[i-1] is not None else None
+                d_bio = float(bios[i]) - float(bios[i-1]) if i < len(bios) and bios[i] is not None and bios[i-1] is not None else None
+                if d_bal is not None and d_bio and d_bio > 0:
+                    delta_fca.append(round(d_bal / d_bio, 4))
+                else:
+                    delta_fca.append(None)
+            except Exception:
+                delta_fca.append(None)
+        pisc_data["delta_fca"] = delta_fca
+    return datos_raw
+
+widget_grafica_callbacks(app, prefijo="seg-dfca-", orquestador=orquestador_graficas, trigger_id="seg-fg-trigger",
+    col_eje_x="EDAD (EN PISCINA)", cols_reales={"delta_fca": "delta_fca"},
+    fns_estandar=None, yrange=None, panel_store_id="seg-pe-store-ajustado",
+    fn_datos=_obtener_delta_fca)
+
 # Bot CxP
 crud_empresas_bot_callbacks(app, prefijo="gestion-eb-", orquestador=orquestador_empresas_bot)
 panel_login_bot_callbacks(app)

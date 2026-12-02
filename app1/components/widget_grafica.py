@@ -56,11 +56,11 @@ def _figura_vacia():
         xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.08)",
                    showline=True, linewidth=1, linecolor="rgba(255,255,255,0.2)", mirror=True,
                    zeroline=True, zerolinecolor="rgba(255,255,255,0.3)", zerolinewidth=1,
-                   title="Días", color="gray"),
+                   title="Días", color="white"),
         yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.08)",
                    showline=True, linewidth=1, linecolor="rgba(255,255,255,0.2)", mirror=True,
                    zeroline=True, zerolinecolor="rgba(255,255,255,0.3)", zerolinewidth=1,
-                   color="gray"),
+                   color="white"),
         legend=dict(orientation="h", yanchor="bottom", y=-0.35,
                     xanchor="left", x=0, font=dict(size=11)),
         showlegend=True
@@ -106,7 +106,7 @@ def construir_figura(datos_piscinas: dict,
                     marker=dict(size=5, color=color),
                     text=[round(float(v), 2) for v in vals],
                     textposition="top center",
-                    textfont=dict(size=10)
+                    textfont=dict(size=10, color="white")
                 ))
                 if liquidada:
                     proy = datos.get("proyeccion", {}).get(key_real, {})
@@ -137,7 +137,7 @@ def construir_figura(datos_piscinas: dict,
 
     yaxis_cfg = dict(showgrid=True, gridcolor="rgba(0,0,0,0.05)", 
                      showline=True, linewidth=1, linecolor="black", mirror=True,
-                     color="gray")
+                     color="white", rangemode="tozero")
     if yrange:
         yaxis_cfg["range"] = yrange
     else:
@@ -161,7 +161,7 @@ def construir_figura(datos_piscinas: dict,
         plot_bgcolor="rgba(0,0,0,0)",
         xaxis=dict(showgrid=True, gridcolor="rgba(0,0,0,0.05)",
                    showline=True, linewidth=1, linecolor="black", mirror=True,
-                   title="Días", color="gray"),
+                   title="Días", color="white"),
         yaxis=yaxis_cfg,
         legend=dict(orientation="h", yanchor="bottom", y=-0.35,
                     xanchor="left", x=0, font=dict(size=11)),
