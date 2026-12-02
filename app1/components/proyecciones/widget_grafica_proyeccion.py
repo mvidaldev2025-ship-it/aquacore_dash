@@ -51,12 +51,12 @@ def _figura_vacia():
         margin=dict(l=40, r=10, t=10, b=40),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        xaxis=dict(showgrid=True, gridcolor="rgba(0,0,0,0.05)",
-                   showline=True, linewidth=1, linecolor="black", mirror=True,
-                   title="Días", color="gray"),
-        yaxis=dict(showgrid=True, gridcolor="rgba(0,0,0,0.05)",
-                   showline=True, linewidth=1, linecolor="black", mirror=True,
-                   color="gray"),
+        xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.08)",
+                   showline=True, linewidth=1, linecolor="rgba(255,255,255,0.2)", mirror=True,
+                   title="Días", color="white"),
+        yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.08)",
+                   showline=True, linewidth=1, linecolor="rgba(255,255,255,0.2)", mirror=True,
+                   color="white"),
         legend=dict(orientation="h", yanchor="bottom", y=-0.35,
                     xanchor="left", x=0, font=dict(size=11, color="#ffffff")),
         showlegend=True
@@ -102,7 +102,7 @@ def widget_grafica_proyeccion_callbacks(app, prefijo="",
                 marker=dict(size=5, color=color),
                 text=[round(float(v), 2) if v else "" for v in vals],
                 textposition="top center",
-                textfont=dict(size=10)
+                textfont=dict(size=10, color="white")
             ))
 
             # Línea proyección modelo — punteada mismo color
@@ -145,9 +145,9 @@ def widget_grafica_proyeccion_callbacks(app, prefijo="",
                 v = r.get(key)
                 if v is not None:
                     valores_y.append(v)
-        yaxis_cfg = dict(showgrid=True, gridcolor="rgba(0,0,0,0.05)",
-                         showline=True, linewidth=1, linecolor="black", mirror=True,
-                         color="gray")
+        yaxis_cfg = dict(showgrid=True, gridcolor="rgba(255,255,255,0.08)",
+                         showline=True, linewidth=1, linecolor="rgba(255,255,255,0.2)", mirror=True,
+                         color="white")
         if valores_y:
             y_min = min(valores_y)
             y_max = max(valores_y)
@@ -159,9 +159,9 @@ def widget_grafica_proyeccion_callbacks(app, prefijo="",
             margin=dict(l=40, r=10, t=10, b=40),
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
-            xaxis=dict(showgrid=True, gridcolor="rgba(0,0,0,0.05)",
-                      showline=True, linewidth=1, linecolor="black", mirror=True,
-                      title="Días", color="gray"),
+            xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.08)",
+                      showline=True, linewidth=1, linecolor="rgba(255,255,255,0.2)", mirror=True,
+                      title="Días", color="white"),
             yaxis=yaxis_cfg,
             legend=dict(orientation="h", yanchor="bottom", y=-0.35,
                        xanchor="left", x=0, font=dict(size=11, color="#ffffff")),
