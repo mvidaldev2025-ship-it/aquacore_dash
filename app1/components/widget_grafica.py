@@ -105,7 +105,7 @@ def construir_figura(datos_piscinas: dict,
                     name=f"{piscina} {label_real}",
                     line=dict(color=color, width=2),
                     marker=dict(size=5, color=color),
-                    text=[round(float(v), 2) for v in vals],
+                    text=[round(float(v), 2) if v is not None else "" for v in vals],
                     textposition="top center",
                     textfont=dict(size=10, color="white")
                 ))
