@@ -135,9 +135,10 @@ def construir_figura(datos_piscinas: dict,
                 line=dict(color=color, width=1.5, dash="dash"),
             ))
 
-    yaxis_cfg = dict(showgrid=True, gridcolor="rgba(0,0,0,0.05)", 
-                     showline=True, linewidth=1, linecolor="black", mirror=True,
-                     color="white", rangemode="tozero")
+    yaxis_cfg = dict(showgrid=True, gridcolor="rgba(255,255,255,0.08)",
+                     showline=True, linewidth=1, linecolor="rgba(255,255,255,0.2)", mirror=True,
+                     zeroline=True, zerolinecolor="rgba(255,255,255,0.3)", zerolinewidth=1,
+                     color="white")
     if yrange:
         yaxis_cfg["range"] = yrange
     else:
@@ -159,9 +160,10 @@ def construir_figura(datos_piscinas: dict,
         margin=dict(l=40, r=10, t=10, b=40),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        xaxis=dict(showgrid=True, gridcolor="rgba(0,0,0,0.05)",
-                   showline=True, linewidth=1, linecolor="black", mirror=True,
-                   title="Días", color="white"),
+        xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.08)",
+                     showline=True, linewidth=1, linecolor="rgba(255,255,255,0.2)", mirror=True,
+                     zeroline=True, zerolinecolor="rgba(255,255,255,0.3)", zerolinewidth=1,
+                     title="Días", color="white"),
         yaxis=yaxis_cfg,
         legend=dict(orientation="h", yanchor="bottom", y=-0.35,
                     xanchor="left", x=0, font=dict(size=11)),
