@@ -59,7 +59,7 @@ def _slider_row(prefijo, slider_id, label, valor, min_v, max_v, step):
             html.Span(str(valor),
                       id=f"{prefijo}pe-val-{slider_id}",
                       style={"fontSize": "11px", "fontWeight": "500",
-                             "color": "#185FA5"})
+                             "color": "#7FB3E8"})
         ], style={"display": "flex", "justifyContent": "space-between"}),
         dcc.Slider(
             id=f"{prefijo}pe-slider-{slider_id}",
@@ -261,7 +261,7 @@ def panel_estandar_callbacks(app, prefijo="", trigger_id=None,
                                "marginRight": "8px"}),
                     html.Span(
                         f"Real: {val_real:.2f}" if val_real else "—",
-                        style={"fontSize": "11px", "color": "#185FA5"})
+                        style={"fontSize": "11px", "color": "#7FB3E8"})
                 ], style={"marginBottom": "8px"})
             ]))
 
